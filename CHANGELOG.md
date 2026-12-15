@@ -1,3 +1,9 @@
+## v0.1.3 (2026-12-15)
+
+### Fix
+
+- **theme**: qualifica a paleta como Commons.Color para o Qt 6.12
+
 ## v0.1.2 (2026-10-03)
 
 ### Fix
