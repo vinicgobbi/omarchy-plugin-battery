@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -127,7 +128,7 @@ Panel {
   }
 
   readonly property color batteryFillColor: {
-    return root.bar ? root.bar.foreground : Color.foreground
+    return root.bar ? root.bar.foreground : Commons.Color.foreground
   }
 
   // Cute agent-flavored phrases shown in the hero status line, rotated on a
@@ -603,7 +604,7 @@ Panel {
               readonly property bool critical: percent <= root.peripheralLowThreshold
               // Same binary state color every other panel uses (foreground
               // vs urgent) — see bluetooth Panel.qml's statusColor.
-              readonly property color levelColor: critical ? Color.urgent : root.bar.foreground
+              readonly property color levelColor: critical ? Commons.Color.urgent : root.bar.foreground
               width: parent.width
               spacing: Style.space(10)
 
@@ -660,7 +661,7 @@ Panel {
                 id: devicePercentText
                 textFormat: Text.PlainText
                 text: deviceRow.percent + "%"
-                color: deviceRow.critical ? Color.urgent : Qt.darker(root.bar.foreground, 1.4)
+                color: deviceRow.critical ? Commons.Color.urgent : Qt.darker(root.bar.foreground, 1.4)
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
                 font.bold: deviceRow.critical
